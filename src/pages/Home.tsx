@@ -4,8 +4,11 @@ import ProjectsSection from "../components/sections/proyectsSection/ProyectsSect
 function Home() {
   return (
     <div>
+      <img src="test.jpg" />
+<button></button>
+<a href="#"></a>
       <HeroSection />
-      <ProjectsSection />
+      <ProjectsSection /> 
     </div>
   )
 }

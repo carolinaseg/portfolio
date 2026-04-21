@@ -7,6 +7,7 @@ type ButtonProps = {
   href?: string;     // para anchors o externos
   variant?: "primary" | "secondary";
   className?: string;
+  onClick?: () => void;
 };
 
 export default function Button({
@@ -15,6 +16,7 @@ export default function Button({
   href,
   variant = "primary",
   className = "",
+  onClick,
 }: ButtonProps) {
   const base =
     "px-5 py-2 rounded-xl font-medium transition";
@@ -37,7 +39,7 @@ export default function Button({
 
   // anchor o externo
   return (
-    <a href={href} className={styles}>
+    <a href={href} className={styles} onClick={onClick}>
       {children}
     </a>
   );

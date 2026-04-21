@@ -1,90 +1,69 @@
-import { useState, useEffect } from "react";
 
-type Result = {
-  id: number;
-  title: string;
-  description: string;
-  reason: string;
-};
 
-const MOCK_RESULTS: Result[] = [
-  {
-    id: 1,
-    title: "Accesibilidad en formularios",
-    description: "Guía para mejorar inputs y labels.",
-    reason: "Coincide con 'accesibilidad'",
-  },
-  {
-    id: 2,
-    title: "ARIA roles explained",
-    description: "Cómo usar roles correctamente.",
-    reason: "Relacionado con accesibilidad web",
-  },
-];
+import { useNavigation } from "../../../hooks/useNavigate";
+import { useSearch } from "../../../hooks/useSearch";
+import Button from "../../ui/Button";
+
+
 
 const SmartSearch = () => {
-  const [query, setQuery] = useState("");
-  const [results, setResults] = useState<Result[]>([]);
-
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      if (!query) {
-        setResults([]);
-        return;
-      }
-
-      const filtered = MOCK_RESULTS.filter((r) =>
-        r.title.toLowerCase().includes(query.toLowerCase())
-      );
-
-      setResults(filtered);
-    }, 300); // debounce
-
-    return () => clearTimeout(timeout);
-  }, [query]);
+  const { query, setQuery, suggestions, results, status } = useSearch();
+  const { goTo } = useNavigation();
 
   return (
-    <div className="max-w-3xl mx-auto px-6 py-10">
+    <div className="max-w-4xl mx-auto px-6 py-12">
 
       {/* INPUT */}
       <input
-        type="text"
-        placeholder="Search topics, tools, guides..."
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        className="
-          w-full
-          p-4
-          rounded-xl
-          bg-white/5
-          border border-white/10
-          focus:outline-none
-          focus:border-pink
-        "
+        placeholder="Search..."
+        className="w-full p-4 rounded-xl bg-white/5 border border-white/10"
       />
 
-      {/* RESULTS */}
-      <div className="mt-6 space-y-4">
-        {results.length > 0 ? (
-          results.map((r) => (
-            <div
-              key={r.id}
-              className="p-4 rounded-xl bg-white/5 border border-white/10"
-            >
-              <h3 className="text-pink font-semibold">{r.title}</h3>
-              <p className="text-white/60">{r.description}</p>
-              <span className="text-xs text-white/40">
-                {r.reason}
-              </span>
-            </div>
-          ))
-        ) : query ? (
-          <p className="text-white/40">No results found</p>
-        ) : null}
-      </div>
+      {/* 🔹 SUGERENCIAS (AUTOCOMPLETE) */}
+      {query && suggestions.length > 0 && (
+        <div className="mt-2 bg-white/5 border border-white/10 rounded-xl p-2">
 
+          {suggestions.map((s) => (
+            <button
+              key={s.query}
+              onClick={() => setQuery(s.query)}
+              className="block w-full text-left px-3 py-2 hover:bg-white/10 rounded-md"
+            >
+              {s.query}
+            </button>
+          ))}
+
+        </div>
+      )}
+
+      {/* 🔹 ESTADOS */}
+      {status === "loading" && <p className="mt-4">Searching...</p>}
+      {status === "empty" && <p className="mt-4">No results</p>}
+
+      {/* 🔹 RESULTADOS */}
+      {status === "success" && (
+        <div className="mt-6 space-y-4">
+          {results.map((r) => (
+            <div key={r.id} className="p-4 bg-white/5 rounded-xl">
+              <h3 className="text-pink">{r.title}</h3>
+              <p className="text-white/60">{r.description}</p>
+            </div>
+          ))}
+        </div>
+      )}
+    <div className="mt-8 flex gap-4">
+      <Button 
+        onClick={() => goTo("/")}
+        aria-label="Go back"
+        className="p-2 text-white/60 hover:text-pink transition"
+        variant="primary"
+      >
+        Back to Home
+      </Button>
+    </div>
     </div>
   );
 }
-
 export default SmartSearch;

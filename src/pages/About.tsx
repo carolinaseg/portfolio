@@ -1,4 +1,8 @@
+import Button from "../components/ui/Button"
+import { useNavigation } from "../hooks/useNavigate";
+
 function About() {
+  const { goTo } = useNavigation();
   return (
     <section id="about" className="px-8 py-20 max-w-4xl mx-auto">
         <h3 className="text-2xl font-semibold mb-6">About</h3>
@@ -14,6 +18,17 @@ function About() {
           <span>Accessibility</span>
           <span>Tailwind</span>
           <span>AI APIs</span>
+        </div>
+
+        <div className="mt-8 flex gap-4">
+            <Button 
+            onClick={() => goTo("/")}
+            aria-label="Go back"
+            className="p-2 text-white/60 hover:text-pink transition"
+            variant="primary"
+            >
+            Back to Home
+            </Button>
         </div>
       </section>
   )

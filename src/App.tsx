@@ -7,6 +7,7 @@ import Contact from './pages/Contact';
 import About from './pages/About';
 import SmartSearch from './components/sections/proyectsSection/SmartSearch';
 import AccessibleAI from './components/sections/proyectsSection/AccessibleAI';
+import AccessibilityAssistantPanel from './eleazar/accessibility/accessibilityAssistentPanel';
 
 
 function App() {
@@ -22,6 +23,7 @@ function App() {
           <Route path="/projects/smart-search" element={<SmartSearch />} />
           <Route path="/projects/ai-assistant" element={<AccessibleAI />} />
         </Routes>
+        <AccessibilityAssistantPanel />
       </Layout>
     </BrowserRouter>
   );
